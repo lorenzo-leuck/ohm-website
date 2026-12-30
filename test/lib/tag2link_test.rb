@@ -16,6 +16,12 @@ class Tag2linkTest < ActiveSupport::TestCase
     assert_equal "https://www.wikidata.org/entity/Q936", url
   end
 
+  def test_link_uses_local_paths_for_changeset_references
+    assert_equal "/note/123", Tag2link.link("closed:note", "123")
+    assert_equal "/changeset/286760", Tag2link.link("revert:id", "286760")
+    assert_nil Tag2link.link("revert:id", "https://www.openstreetmap.org/changeset/286760")
+  end
+
   def test_link_strips_path_terminators
     url = Tag2link.link("hashtags", "#maproulette")
     assert_equal "https://resultmaps.neis-one.org/osm-changesets?comment=maproulette", url

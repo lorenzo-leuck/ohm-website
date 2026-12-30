@@ -97,6 +97,17 @@ class BrowseTagsHelperTest < ActionView::TestCase
     assert_dom_equal "example.com/page", html
   end
 
+  def test_format_changeset_reference_values
+    html = format_value("closed:note", "123")
+    assert_dom_equal '<a rel="nofollow" href="/note/123">123</a>', html
+
+    html = format_value("revert:id", "286760;287441")
+    assert_dom_equal '<a rel="nofollow" href="/changeset/286760">286760</a>;<a rel="nofollow" href="/changeset/287441">287441</a>', html
+
+    html = format_value("revert:id", "https://www.openstreetmap.org/changeset/286760")
+    assert_dom_equal '<a href="https://www.openstreetmap.org/changeset/286760" rel="nofollow" dir="auto">https://www.openstreetmap.org/changeset/286760</a>', html
+  end
+
   def test_wiki_link
     link = wiki_link("key", "highway")
     assert_equal "https://wiki.openstreetmap.org/wiki/Key:highway?uselang=en", link

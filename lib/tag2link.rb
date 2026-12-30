@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 module Tag2link
+  # OHM: These IDs refer to objects on the current map, not OpenStreetMap.
+  LOCAL_LINKS = {
+    "closed:note" => "/note/$1",
+    "revert:id" => "/changeset/$1"
+  }.freeze
+
   def self.load(path)
     @dict = build_dict(JSON.parse(path.read)).freeze
   end
@@ -9,7 +15,7 @@ module Tag2link
     # skip if it's a full URL
     return nil if %r{\Ahttps?://}.match?(value)
 
-    url_template = @dict[key]
+    url_template = LOCAL_LINKS[key] || @dict[key]
     return nil unless url_template
 
     url_template.gsub("$1", value.sub(/^#/, ""))
